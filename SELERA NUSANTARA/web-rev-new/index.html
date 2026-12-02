@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selera Nusantara – Pesan Makanan Online</title>
+<meta name="description" content="Pesan hidangan Nusantara, Chinese, Western, Japanese, Seafood, camilan, dessert, dan minuman secara online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">🎉 Pakai voucher <b>NUSANTARA10</b> diskon 10% • Gratis ongkir untuk belanja di atas Rp100.000</div>
+
+<header class="site-header">
+  <div class="container head-main">
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <a href="#beranda" class="logo" data-link="beranda">🍛 Selera <span>Nusantara</span></a>
+    <div class="searchbar">
+      <input type="search" id="globalSearch" placeholder="Cari menu favorit: nasi goreng, sushi, es kopi…" aria-label="Cari menu">
+      <button type="button" id="searchBtn" aria-label="Cari">🔍</button>
+    </div>
+    <div class="head-actions">
+      <button class="icon-btn" id="openWish" aria-label="Wishlist">♥<span class="badge" id="wishBadge">0</span></button>
+      <button class="icon-btn" id="openCart" aria-label="Keranjang">🛒<span class="badge" id="cartBadge">0</span></button>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <div class="container nav-in">
+      <a href="#beranda" data-link="beranda">Beranda</a>
+      <a href="#menu" data-link="menu">Menu</a>
+      <a href="#fasilitas" data-link="fasilitas">Fasilitas</a>
+      <a href="#layanan" data-link="layanan">Layanan</a>
+      <a href="#faq" data-link="faq">FAQ</a>
+      <a href="#ulasan" data-link="ulasan">Ulasan</a>
+      <a href="#kontak" data-link="kontak">Kontak</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="page" id="page-beranda">
+  <div class="container">
+    <div class="slider" id="slider">
+      <div class="slide s1 active">
+        <div><small>PROMO SPESIAL</small><h2>Diskon 10% Pesanan Pertama</h2><p>Gunakan kode <b>NUSANTARA10</b> di keranjang.</p><a href="#menu" data-link="menu" class="btn">Pesan Sekarang</a></div>
+      </div>
+      <div class="slide s2">
+        <div><small>MENU KELUARGA</small><h2>Satu Meja, Semua Selera</h2><p>Nusantara, Chinese, Western, Japanese, dan Seafood.</p><a href="#menu" data-link="menu" class="btn">Lihat Menu</a></div>
+      </div>
+      <div class="slide s3">
+        <div><small>HEMAT KELUARGA</small><h2>Diskon 15% Belanja Rp150.000+</h2><p>Gunakan kode <b>KELUARGA15</b>.</p><a href="#menu" data-link="menu" class="btn">Belanja Sekarang</a></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="perks">
+      <div><span>🛵</span><b>Pesan Antar</b><small>Cepat sampai rumah</small></div>
+      <div><span>🥗</span><b>Bahan Segar</b><small>Dipilih setiap hari</small></div>
+      <div><span>💳</span><b>Bayar Mudah</b><small>Tunai, Transfer, QRIS</small></div>
+      <div><span>💬</span><b>Pesan via WA</b><small>Langsung terkonfirmasi</small></div>
+    </div>
+
+    <div class="block-head"><h2>Kategori Menu</h2></div>
+    <div class="cat-row" id="catRow"></div>
+
+    <div class="block-head"><h2>🔥 Menu Terlaris</h2><a href="#menu" data-link="menu">Lihat semua →</a></div>
+    <div class="grid" id="bestGrid"></div>
+
+    <div class="promo-strip">
+      <div><h3>Pesan Catering & Nasi Box</h3><p>Untuk kantor, pengajian, arisan, dan hajatan. Hubungi kami via WhatsApp.</p></div>
+      <a href="https://wa.me/6288985053299" class="btn btn-light wa-direct" target="_blank" rel="noopener">Tanya Catering</a>
+    </div>
+
+    <div class="block-head"><h2>Rekomendasi Untuk Anda</h2><a href="#menu" data-link="menu">Lihat semua →</a></div>
+    <div class="grid" id="homeGrid"></div>
+  </div>
+</section>
+
+<section class="page" id="page-menu">
+  <div class="container shop">
+    <aside class="filters">
+      <h3>Kategori</h3>
+      <div class="cat-list" id="catList"></div>
+      <h3>Rentang Harga</h3>
+      <select id="priceFilter">
+        <option value="all">Semua harga</option>
+        <option value="low">Di bawah Rp25.000</option>
+        <option value="mid">Rp25.000 – Rp50.000</option>
+        <option value="high">Di atas Rp50.000</option>
+      </select>
+      <button class="link-btn" id="resetFilter">Reset filter</button>
+    </aside>
+
+    <div class="catalog">
+      <div class="toolbar">
+        <p id="resultInfo">Menampilkan semua menu</p>
+        <label>Urutkan:
+          <select id="sortSelect">
+            <option value="default">Rekomendasi</option>
+            <option value="best">Terlaris</option>
+            <option value="rating">Rating tertinggi</option>
+            <option value="low">Harga terendah</option>
+            <option value="high">Harga tertinggi</option>
+            <option value="az">Nama A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="menuGrid"></div>
+      <p class="empty" id="empty" hidden>😕 Menu tidak ditemukan. Coba kata kunci atau filter lain.</p>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-fasilitas">
+  <div class="container section">
+    <h2 class="title">Fasilitas</h2>
+    <p class="sub">Kenyamanan Anda dan keluarga adalah prioritas kami.</p>
+    <div class="cards cards-center">
+      <div class="card-i"><span>❄️</span><h3>Ruang ber-AC</h3><p>Ruang makan sejuk dan bersih.</p></div>
+      <div class="card-i"><span>🅿️</span><h3>Parkir Luas</h3><p>Area parkir mobil dan motor.</p></div>
+      <div class="card-i"><span>📶</span><h3>Wi-Fi Gratis</h3><p>Internet cepat untuk pengunjung.</p></div>
+      <div class="card-i"><span>🧒</span><h3>Area Anak</h3><p>Sudut bermain dan kursi bayi.</p></div>
+      <div class="card-i"><span>👨‍👩‍👧‍👦</span><h3>Ruang Keluarga</h3><p>Meja besar untuk acara kumpul.</p></div>
+      <div class="card-i"><span>🕌</span><h3>Mushola & Toilet</h3><p>Bersih dan terawat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-layanan">
+  <div class="container section">
+    <h2 class="title">Layanan</h2>
+    <p class="sub">Berbagai cara menikmati hidangan kami.</p>
+    <div class="cards cards-center">
+      <div class="card-i"><span>🍽️</span><h3>Makan di Tempat</h3><p>Dilayani ramah di suasana yang hangat.</p></div>
+      <div class="card-i"><span>🛵</span><h3>Pesan Antar</h3><p>Pesan via website, kami antar ke rumah.</p></div>
+      <div class="card-i"><span>🥡</span><h3>Take Away</h3><p>Pesan dulu, ambil tanpa antre.</p></div>
+      <div class="card-i"><span>🎉</span><h3>Reservasi & Acara</h3><p>Ulang tahun, arisan, dan reuni keluarga.</p></div>
+      <div class="card-i"><span>🍱</span><h3>Catering & Nasi Box</h3><p>Untuk kantor, pengajian, dan hajatan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-faq">
+  <div class="container">
+    <h1>Frequently Asked Questions</h1>
+    <p>Pertanyaan yang sering ditanyakan pelanggan</p>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Apa saja menu yang tersedia di Restoran Selera Nusantara?</summary>
+        <p>Kami menyediakan berbagai pilihan hidangan, mulai dari masakan Nusantara, Chinese Food, Western, Japanese, seafood, camilan, dessert, hingga aneka minuman.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Di mana lokasi dan kapan jam operasional Restoran Selera Nusantara?</summary>
+        <p>Restoran Selera Nusantara berlokasi di Jl. Diponegoro No. 22, Kota Madiun dan buka setiap hari pukul 09.00–22.00 WIB.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apakah Restoran Selera Nusantara menyediakan layanan delivery dan take-away?</summary>
+        <p>Ya, kami menyediakan layanan pesan antar melalui WhatsApp dan layanan pesan antar daring, serta layanan take-away untuk pelanggan yang ingin membawa pulang makanan.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apakah Restoran Selera Nusantara menerima reservasi dan pesanan katering?</summary>
+        <p>Ya, kami menerima reservasi tempat serta pesanan katering berupa nasi box dan prasmanan untuk rapat, arisan, ulang tahun, dan acara keluarga.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apa saja fasilitas yang tersedia di Restoran Selera Nusantara?</summary>
+        <p>Kami menyediakan ruang makan indoor ber-AC, area semi-outdoor, tempat parkir luas, musala, toilet bersih, Wi-Fi gratis, area keluarga, serta baby chair dan menu ramah anak.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-ulasan">
+  <div class="container section testimonials-section">
+    <div class="testimonials-heading">
+      <span class="testimonials-kicker">CERITA PELANGGAN</span>
+      <h2 class="title">Kata Mereka tentang Kami</h2>
+      <p class="sub">Terima kasih sudah menjadi bagian dari Selera Nusantara.</p>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testimonial-card" style="--card-index:0">
+        <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+        <blockquote>“Makanannya enak dan memiliki banyak pilihan menu. Rasanya cocok di lidah, porsinya juga memuaskan. Pasti akan pesan lagi!”</blockquote>
+        <div class="testimonial-person"><span class="testimonial-avatar" aria-hidden="true">A</span><strong>Andi Pratama</strong></div>
+      </article>
+      <article class="testimonial-card" style="--card-index:1">
+        <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+        <blockquote>“Tempatnya nyaman, bersih, dan cocok untuk makan bersama keluarga. Pelayanannya juga ramah dan cepat.”</blockquote>
+        <div class="testimonial-person"><span class="testimonial-avatar" aria-hidden="true">S</span><strong>Siti Rahmawati</strong></div>
+      </article>
+      <article class="testimonial-card" style="--card-index:2">
+        <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+        <blockquote>“Sangat terbantu dengan adanya layanan pesan antar. Proses pemesanan mudah dan makanan sampai dalam kondisi baik.”</blockquote>
+        <div class="testimonial-person"><span class="testimonial-avatar" aria-hidden="true">D</span><strong>Dimas Saputra</strong></div>
+      </article>
+      <article class="testimonial-card" style="--card-index:3">
+        <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+        <blockquote>“Pilihan menunya beragam, mulai dari makanan Nusantara sampai makanan modern. Harganya juga cukup terjangkau.”</blockquote>
+        <div class="testimonial-person"><span class="testimonial-avatar" aria-hidden="true">N</span><strong>Nadia Putri</strong></div>
+      </article>
+      <article class="testimonial-card" style="--card-index:4">
+        <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+        <blockquote>“Restoran dengan pilihan makanan yang lengkap dan harga bersahabat. Cocok untuk makan siang bersama teman maupun keluarga.”</blockquote>
+        <div class="testimonial-person"><span class="testimonial-avatar" aria-hidden="true">F</span><strong>Fajar Ramadhan</strong></div>
+      </article>
+      <article class="testimonial-card" style="--card-index:5">
+        <div class="testimonial-stars" aria-label="5 dari 5 bintang">★★★★★</div>
+        <blockquote>“Pengalaman makan di sini sangat menyenangkan. Makanannya lezat, penyajiannya menarik, dan pelayanannya sangat memuaskan.”</blockquote>
+        <div class="testimonial-person"><span class="testimonial-avatar" aria-hidden="true">R</span><strong>Rina Amelia</strong></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-kontak">
+  <div class="container section">
+    <h2 class="title">Kontak</h2>
+    <p class="sub">Kami siap melayani pertanyaan dan reservasi Anda.</p>
+    <div class="two-col top">
+      <div class="info">
+        <p><b>📍 Alamat</b><br><a href="https://www.google.com/maps/search/?api=1&query=Jl.+Diponegoro+No.+22,+Kota+Madiun" target="_blank" rel="noopener">Jl. Diponegoro No. 22, Kota Madiun — Buka Google Maps</a></p>
+        <p><b>🕒 Jam Operasional</b><br>Setiap hari: 09.00 – 22.00 WIB</p>
+        <p><b>✉️ Email</b><br><a href="mailto:restoseleranusantara6@gmail.com">restoseleranusantara6@gmail.com</a></p>
+        <p><b>📸 Instagram</b><br><a href="https://www.instagram.com/seleranusantara_madiun?bqrl=c3ltMHQwNTcybDV0" target="_blank" rel="noopener">@seleranusantara_madiun</a></p>
+        <p><b>💬 WhatsApp</b><br><a href="https://wa.me/6288985053299" target="_blank" rel="noopener">0889-8505-3299</a></p>
+      </div>
+      <form id="contactForm" class="form">
+        <h3>Kirim Pesan</h3>
+        <input id="cName" placeholder="Nama Anda" required>
+        <input id="cPhone" placeholder="No. HP (opsional)">
+        <textarea id="cMsg" rows="4" placeholder="Pesan / reservasi…" required></textarea>
+        <button class="btn" type="submit">Kirim via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container foot-grid">
+    <div>
+      <h4>🍛 Selera Nusantara</h4>
+      <p>Restoran keluarga dengan hidangan Nusantara, Chinese, Western, Japanese, Seafood, camilan, dessert, dan minuman.</p>
+    </div>
+    <div>
+      <h4>Informasi</h4>
+      <p>📍 <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Diponegoro+No.+22,+Kota+Madiun" target="_blank" rel="noopener">Jl. Diponegoro No. 22, Kota Madiun — Google Maps</a></p>
+      <p>🕒 <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Diponegoro+No.+22,+Kota+Madiun" target="_blank" rel="noopener">Setiap hari: 09.00-22.00</a></p>
+    </div>
+    <div>
+      <h4>Hubungi Kami</h4>
+      <p>✉️ <a href="mailto:restoseleranusantara6@gmail.com">restoseleranusantara6gmail.com</a></p>
+      <p>📸 <a href="https://www.instagram.com/seleranusantara_madiun?bqrl=c3ltMHQwNTcybDV0" target="_blank" rel="noopener">@seleranusantara_madiun</a></p>
+      <p>💬 <a href="https://wa.me/6288985053299" target="_blank" rel="noopener">0889-8505-3299</a></p>
+    </div>
+  </div>
+  <div class="copy">© <span id="year"></span> Restoran Selera Nusantara. Semua hak dilindungi.</div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Keranjang">
+  <div class="drawer-head"><h3>🛒 Keranjang</h3><button data-close aria-label="Tutup">✕</button></div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="voucher">
+      <input id="voucherInput" placeholder="Kode voucher">
+      <button id="applyVoucher" type="button">Pakai</button>
+    </div>
+    <small id="voucherMsg" class="vmsg"></small>
+    <input id="oName" placeholder="Nama Anda *">
+    <input id="oPhone" placeholder="No. HP (opsional)">
+    <select id="oType">
+      <option>Makan di tempat</option>
+      <option>Take away</option>
+      <option>Pesan antar</option>
+    </select>
+    <input id="oAddr" placeholder="Nomor meja / alamat antar *">
+    <select id="oPay">
+      <option>Tunai / Bayar di tempat</option>
+      <option>Transfer Bank</option>
+      <option>QRIS</option>
+    </select>
+    <textarea id="oNote" rows="2" placeholder="Catatan (opsional)"></textarea>
+    <div class="sum"><span>Subtotal</span><span id="sSub">Rp0</span></div>
+    <div class="sum"><span>Diskon</span><span id="sDisc">-Rp0</span></div>
+    <div class="sum"><span>Ongkir</span><span id="sShip">Rp0</span></div>
+    <div class="sum total"><span>Total</span><b id="sTotal">Rp0</b></div>
+    <button class="btn wa-btn" id="orderBtn">Pesan Sekarang via WhatsApp</button>
+    <button class="link-btn" id="clearCart">Kosongkan keranjang</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="wishDrawer" aria-label="Wishlist">
+  <div class="drawer-head"><h3>♥ Wishlist</h3><button data-close aria-label="Tutup">✕</button></div>
+  <div class="drawer-body" id="wishItems"></div>
+</aside>
+
+<button class="fab" id="fab" aria-label="Pesan Sekarang">💬 Pesan Sekarang</button>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
