@@ -1,3 +1,6 @@
-\<?xml version="1.0" encoding="UTF-8"?>
-
-\<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">   \<url>     \<loc>[https://selera-nusantara-madiun-web-rev-new-jet.vercel.app/](https://selera-nusantara-madiun-web-rev-new-jet.vercel.app/)\</loc>   \</url> \</urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://selera-nusantara-madiun-web-rev-new-jet.vercel.app/</loc>
+  </url>
+</urlset>
