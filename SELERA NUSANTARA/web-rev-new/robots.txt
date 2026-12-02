@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://selera-nusantara-madiun-web-rev-new-jet.vercel.app/sitemap.xml
