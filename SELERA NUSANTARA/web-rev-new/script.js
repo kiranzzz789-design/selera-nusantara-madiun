@@ -64,6 +64,13 @@ const CAT_EMOJI = {
   Minuman:"🧋"
 };
 
+/* Hapus gambar yang gagal dimuat, supaya emoji cadangan tampil */
+document.addEventListener("error", e => {
+  if (e.target.matches && e.target.matches(".thumb img")) {
+    e.target.remove();
+  }
+}, true);
+
 /* ====== UTIL ====== */
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
@@ -121,7 +128,7 @@ function card(m) {
     ${m.pop ? '<span class="tag">Terlaris</span>' : ''}
     <button class="heart ${wish.includes(m.id)?"on":""}" data-wish="${m.id}" aria-label="Wishlist">♥</button>
     <div class="thumb" data-e="${m.e}">
-      <img src="${m.img}" alt="${esc(m.name)}" loading="lazy" onerror="this.remove()">
+      <img src="${m.img}" alt="${esc(m.name)}" loading="lazy" kosongkan>
     </div>
     <div class="c-body">
       <span class="cat">${m.cat}</span>
@@ -286,7 +293,7 @@ function renderCart() {
 
         return `<div class="c-item">
           <div class="thumb" data-e="${m.e}">
-            <img src="${m.img}" alt="" onerror="this.remove()">
+            <img src="${m.img}" alt="">
           </div>
           <div class="c-info">
             <h4>${esc(m.name)}</h4>
@@ -389,7 +396,7 @@ function renderWish() {
 
         return `<div class="c-item">
           <div class="thumb" data-e="${m.e}">
-            <img src="${m.img}" alt="" onerror="this.remove()">
+            <img src="${m.img}" alt="">
           </div>
           <div class="c-info">
             <h4>${esc(m.name)}</h4>
@@ -414,7 +421,7 @@ function openModal(id) {
   $("#modalBox").innerHTML = `
     <button class="m-close" data-closemodal aria-label="Tutup">✕</button>
     <div class="thumb" data-e="${m.e}">
-      <img src="${m.img}" alt="${esc(m.name)}" onerror="this.remove()">
+      <img src="${m.img}" alt="${esc(m.name)}">
     </div>
     <div class="m-info">
       <span class="cat">${m.cat}</span>
